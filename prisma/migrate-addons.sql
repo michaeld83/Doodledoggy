@@ -122,3 +122,32 @@ CREATE TABLE IF NOT EXISTS "Payment" (
 );
 CREATE INDEX IF NOT EXISTS "Payment_customerId_idx" ON "Payment"("customerId");
 CREATE INDEX IF NOT EXISTS "Payment_contractId_idx" ON "Payment"("contractId");
+
+-- PotentialClient: standalone lead/interest records (no link to Customer/Reservation/Payment/Contract, no deposits)
+CREATE TABLE IF NOT EXISTS "PotentialClient" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "email" TEXT,
+    "phone" TEXT,
+    "maxBudget" REAL,
+    "openToDiscounted" BOOLEAN NOT NULL DEFAULT false,
+    "notes" TEXT,
+    "wantsGoldendoodle" BOOLEAN NOT NULL DEFAULT false,
+    "wantsBernedoodle" BOOLEAN NOT NULL DEFAULT false,
+    "wantsMunchkinBernedoodle" BOOLEAN NOT NULL DEFAULT false,
+    "openToAnyBreed" BOOLEAN NOT NULL DEFAULT false,
+    "eyesBlue" BOOLEAN NOT NULL DEFAULT false,
+    "eyesBrown" BOOLEAN NOT NULL DEFAULT false,
+    "eyesGreen" BOOLEAN NOT NULL DEFAULT false,
+    "eyesStandard" BOOLEAN NOT NULL DEFAULT false,
+    "sexMale" BOOLEAN NOT NULL DEFAULT false,
+    "sexFemale" BOOLEAN NOT NULL DEFAULT false,
+    "sexEither" BOOLEAN NOT NULL DEFAULT false,
+    "status" TEXT NOT NULL DEFAULT 'ACTIVE',
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL
+);
+CREATE INDEX IF NOT EXISTS "PotentialClient_name_idx" ON "PotentialClient"("name");
+CREATE INDEX IF NOT EXISTS "PotentialClient_status_idx" ON "PotentialClient"("status");
+CREATE INDEX IF NOT EXISTS "PotentialClient_email_idx" ON "PotentialClient"("email");
+CREATE INDEX IF NOT EXISTS "PotentialClient_phone_idx" ON "PotentialClient"("phone");

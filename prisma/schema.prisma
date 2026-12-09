@@ -283,3 +283,46 @@ model Inquiry {
   @@index([createdAt])
   @@index([source])
 }
+
+/// Lead / interest record for a prospective buyer. Deliberately standalone:
+/// NOT a Customer, Reservation, Payment or Contract, and has no deposit fields.
+model PotentialClient {
+  id    String  @id @default(cuid())
+  name  String
+  email String?
+  phone String?
+
+  /// Maximum budget in dollars
+  maxBudget        Float?
+  /// A lower-priced / discounted puppy can be matched to this person
+  openToDiscounted Boolean @default(false)
+  /// Free-form notes (personal stories, e.g. "lost a dog last spring")
+  notes            String?
+
+  // Breed interest (not mutually exclusive; "open to any" can sit alongside specific breeds)
+  wantsGoldendoodle        Boolean @default(false)
+  wantsBernedoodle         Boolean @default(false)
+  wantsMunchkinBernedoodle Boolean @default(false)
+  openToAnyBreed           Boolean @default(false)
+
+  // Eye color interest
+  eyesBlue     Boolean @default(false)
+  eyesBrown    Boolean @default(false)
+  eyesGreen    Boolean @default(false)
+  eyesStandard Boolean @default(false)
+
+  // Sex preference
+  sexMale   Boolean @default(false)
+  sexFemale Boolean @default(false)
+  sexEither Boolean @default(false)
+
+  /// ACTIVE | CONVERTED | ARCHIVED
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+  @@index([status])
+  @@index([email])
+  @@index([phone])
+}

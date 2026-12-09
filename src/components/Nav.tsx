@@ -13,6 +13,7 @@ import {
   PawPrint,
   FileText,
   Inbox,
+  UserPlus,
   Dna,
   Settings,
   LogOut,
@@ -27,6 +28,7 @@ const links = [
   { href: "/reservations", label: "Reservations", icon: CalendarCheck },
   { href: "/contracts", label: "Contracts", icon: FileText },
   { href: "/inquiries", label: "Inquiries", icon: Inbox },
+  { href: "/potential-clients", label: "Potential Clients", icon: UserPlus },
   { href: "/mating", label: "Mating / COI", icon: Dna },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
