@@ -284,3 +284,34 @@ CREATE INDEX "Payment_customerId_idx" ON "Payment"("customerId");
 
 -- CreateIndex
 CREATE INDEX "Payment_contractId_idx" ON "Payment"("contractId");
+
+-- CreateTable
+CREATE TABLE "PotentialClient" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "name" TEXT NOT NULL,
+    "email" TEXT,
+    "phone" TEXT,
+    "maxBudget" REAL,
+    "openToDiscounted" BOOLEAN NOT NULL DEFAULT false,
+    "notes" TEXT,
+    "wantsGoldendoodle" BOOLEAN NOT NULL DEFAULT false,
+    "wantsBernedoodle" BOOLEAN NOT NULL DEFAULT false,
+    "wantsMunchkinBernedoodle" BOOLEAN NOT NULL DEFAULT false,
+    "openToAnyBreed" BOOLEAN NOT NULL DEFAULT false,
+    "eyesBlue" BOOLEAN NOT NULL DEFAULT false,
+    "eyesBrown" BOOLEAN NOT NULL DEFAULT false,
+    "eyesGreen" BOOLEAN NOT NULL DEFAULT false,
+    "eyesStandard" BOOLEAN NOT NULL DEFAULT false,
+    "sexMale" BOOLEAN NOT NULL DEFAULT false,
+    "sexFemale" BOOLEAN NOT NULL DEFAULT false,
+    "sexEither" BOOLEAN NOT NULL DEFAULT false,
+    "status" TEXT NOT NULL DEFAULT 'ACTIVE',
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" DATETIME NOT NULL
+);
+
+-- CreateIndex
+CREATE INDEX "PotentialClient_name_idx" ON "PotentialClient"("name");
+CREATE INDEX "PotentialClient_status_idx" ON "PotentialClient"("status");
+CREATE INDEX "PotentialClient_email_idx" ON "PotentialClient"("email");
+CREATE INDEX "PotentialClient_phone_idx" ON "PotentialClient"("phone");
